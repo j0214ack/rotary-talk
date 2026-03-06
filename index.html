@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 時代下的自我定位 — 陳展佑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #1a1a1a;
+      --paper: #f5f2ed;
+      --paper-warm: #f0ebe3;
+      --accent: #c4442a;
+      --accent-soft: #e8d5c4;
+      --muted: #8a8580;
+      --gh-bg: #0d1117;
+      --gh-card: #161b22;
+      --gh-border: #30363d;
+      --gh-text: #c9d1d9;
+      --gh-green: #3fb950;
+      --gh-purple: #bc8cff;
+      --gh-blue: #58a6ff;
+      --gh-red: #f85149;
+      --gh-orange: #d29922;
+      --gh-label-bg: rgba(56, 139, 253, 0.15);
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s 0.6s;
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s 0s;
+    }
+
+    /* Slide counter */
+    .slide-counter {
+      position: fixed;
+      bottom: 24px;
+      right: 32px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      z-index: 100;
+      letter-spacing: 0.05em;
+      opacity: 0.5;
+      mix-blend-mode: difference;
+    }
+
+    /* ==================== SLIDE 1: TITLE ==================== */
+    .slide-title {
+      background: #ffffff;
+    }
+
+    .title-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 10%;
+    }
+
+    .title-content h1 {
+      font-weight: 900;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: 1.35;
+      color: #111;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+
+    .title-content .subtitle {
+      font-weight: 400;
+      font-size: clamp(18px, 2.2vw, 30px);
+      color: #444;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+    }
+
+    .title-content .subtitle .role-eng {
+      color: #e04525;
+      font-weight: 700;
+    }
+
+    .title-content .subtitle .role-sales {
+      color: #2563eb;
+      font-weight: 700;
+    }
+
+    .title-content .subtitle .vs {
+      color: #999;
+    }
+
+    .title-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .title-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .title-content .author {
+      margin-top: 56px;
+      font-size: clamp(16px, 1.6vw, 22px);
+      font-weight: 400;
+      color: #bbb;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==================== SLIDE 2: DESERT ==================== */
+    .slide-desert {
+      padding: 0;
+      background: #000;
+    }
+
+    .slide-desert img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    /* ==================== SLIDE 3: PSYCHOLOGY ==================== */
+    .slide-psych {
+      background: var(--paper);
+    }
+
+    .slide-psych .headline {
+      font-size: clamp(48px, 8vw, 120px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .slide-psych .subline {
+      margin-top: 24px;
+      font-size: clamp(18px, 2.2vw, 30px);
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ==================== SLIDE 4: CONTRIBUTION ==================== */
+    .slide-contribute {
+      background: var(--paper);
+    }
+
+    .slide-contribute .headline {
+      font-size: clamp(32px, 5vw, 72px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .slide-contribute .subline {
+      margin-top: 16px;
+      font-size: clamp(18px, 2vw, 28px);
+      font-weight: 300;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .saas-logos {
+      display: flex;
+      gap: clamp(16px, 3vw, 40px);
+      margin-top: 32px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .saas-logos.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .saas-logo {
+      height: clamp(20px, 2.2vw, 30px);
+      width: auto;
+    }
+
+    .saas-logo.square {
+      height: clamp(26px, 2.8vw, 36px);
+      width: auto;
+    }
+
+    /* ==================== SLIDE 5: SUPERPOWER ==================== */
+    .slide-superpower {
+      background: var(--paper);
+      flex-direction: row;
+      padding: 0 8%;
+      gap: 6%;
+    }
+
+    .superpower-text {
+      flex: 1;
+    }
+
+    .superpower-text .headline {
+      font-size: clamp(28px, 3.5vw, 52px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 36px;
+    }
+
+    .superpower-text .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .superpower-text .bullets li {
+      font-size: clamp(15px, 1.6vw, 22px);
+      font-weight: 400;
+      color: var(--ink);
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .superpower-text .bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .sp-bullet {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .sp-bullet.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .superpower-img {
+      flex: 0 0 auto;
+      width: clamp(280px, 40vw, 560px);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .superpower-img.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .superpower-img img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ==================== SLIDE 6: CAREER ==================== */
+    .slide-career {
+      background: var(--paper);
+      padding: 0 8%;
+    }
+
+    .slide-career .headline {
+      font-size: clamp(24px, 3vw, 42px);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 48px;
+      letter-spacing: -0.02em;
+    }
+
+    .career-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 700px;
+      width: 100%;
+    }
+
+    .career-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: clamp(15px, 1.6vw, 21px);
+      line-height: 1.5;
+    }
+
+    .career-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(12px, 1.1vw, 15px);
+      color: var(--muted);
+      flex-shrink: 0;
+      min-width: 7em;
+    }
+
+    .career-desc {
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .career-role {
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .career-list {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .career-list.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .career-yt {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .career-yt-img {
+      width: clamp(120px, 14vw, 180px);
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ==================== SLIDE 7: GITHUB ISSUES ==================== */
+    .slide-github {
+      background: var(--gh-bg);
+      overflow: hidden;
+    }
+
+    .gh-issues-container {
+      position: absolute;
+      inset: 0;
+    }
+
+    .gh-issue {
+      position: absolute;
+      background: var(--gh-card);
+      border: 1px solid var(--gh-border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .gh-issue .gh-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .gh-issue .gh-icon.open {
+      background: var(--gh-green);
+    }
+
+    .gh-issue .gh-icon.closed {
+      background: var(--gh-purple);
+    }
+
+    .gh-issue .gh-icon.bug {
+      background: var(--gh-red);
+    }
+
+    .gh-issue .gh-title {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gh-text);
+    }
+
+    .gh-issue .gh-label {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .gh-issue .gh-label.blue {
+      background: rgba(56, 139, 253, 0.18);
+      color: var(--gh-blue);
+    }
+
+    .gh-issue .gh-label.red {
+      background: rgba(248, 81, 73, 0.18);
+      color: var(--gh-red);
+    }
+
+    .gh-issue .gh-label.orange {
+      background: rgba(210, 153, 34, 0.18);
+      color: var(--gh-orange);
+    }
+
+    .gh-issue .gh-label.purple {
+      background: rgba(188, 140, 255, 0.18);
+      color: var(--gh-purple);
+    }
+
+    .gh-issue .gh-label.green {
+      background: rgba(63, 185, 80, 0.18);
+      color: var(--gh-green);
+    }
+
+    .gh-issue .gh-meta {
+      font-size: 12px;
+      color: #484f58;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      flex-shrink: 0;
+    }
+
+    @keyframes flyIn {
+      0% {
+        opacity: 0;
+        filter: blur(8px);
+      }
+
+      60% {
+        filter: blur(2px);
+      }
+
+      100% {
+        opacity: 0.85;
+        filter: blur(0px);
+      }
+    }
+
+    /* ==================== SLIDE 8: SOUL ==================== */
+    .slide-soul {
+      background: var(--paper-warm);
+    }
+
+    .slide-soul .headline {
+      font-size: clamp(28px, 4.5vw, 64px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .slide-soul .subline {
+      margin-top: 20px;
+      font-size: clamp(16px, 2vw, 26px);
+      font-weight: 300;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ==================== SLIDE 9: CHOOSE SALES ==================== */
+    .slide-sales {
+      background: var(--paper);
+      gap: 0;
+    }
+
+    .sales-headline {
+      font-size: clamp(32px, 5vw, 72px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      text-align: center;
+      line-height: 1.3;
+      position: relative;
+    }
+
+    .sales-insurance {
+      display: inline-block;
+      overflow: hidden;
+      max-width: 0;
+      opacity: 0;
+      transition: max-width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease;
+      vertical-align: bottom;
+      white-space: nowrap;
+      color: var(--accent);
+    }
+
+    .sales-insurance.revealed {
+      max-width: 4em;
+      opacity: 1;
+    }
+
+    .sales-subline {
+      margin-top: 20px;
+      font-size: clamp(16px, 1.8vw, 24px);
+      font-weight: 300;
+      color: var(--muted);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s;
+    }
+
+    .sales-subline.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sales-photo {
+      margin-top: 24px;
+      width: clamp(280px, 35vw, 440px);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease 0.5s, transform 0.5s ease 0.5s;
+    }
+
+    .sales-photo.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sales-photo img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      object-position: center 75%;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ==================== SLIDE 10: AWARD ==================== */
+    .slide-award {
+      background: var(--paper-warm);
+      padding: 0;
+    }
+
+    .slide-award img {
+      max-height: 85vh;
+      max-width: 85vw;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ==================== SLIDE 11: NOT STARTUP ==================== */
+    .slide-notstartup {
+      background: var(--paper);
+    }
+
+    .slide-notstartup .headline {
+      font-size: clamp(28px, 4.5vw, 64px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      text-align: center;
+      line-height: 1.4;
+      max-width: 80%;
+    }
+
+    /* ==================== SLIDE 12: FDE ==================== */
+    .slide-fde {
+      background: var(--paper);
+      gap: 0;
+      padding: 0 6%;
+    }
+
+    .fde-intro {
+      font-size: clamp(16px, 1.8vw, 24px);
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .fde-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(22px, 3vw, 42px);
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+    }
+
+    .fde-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(12px, 2vw, 24px);
+      width: 100%;
+      max-width: 1000px;
+      margin-bottom: 48px;
+    }
+
+    .fde-card {
+      background: white;
+      border-radius: 12px;
+      padding: clamp(20px, 2.5vw, 32px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(26, 26, 26, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide-fde.active .fde-card:nth-child(1) {
+      transition-delay: 0.1s;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide-fde.active .fde-card:nth-child(2) {
+      transition-delay: 0.2s;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide-fde.active .fde-card:nth-child(3) {
+      transition-delay: 0.3s;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide-fde.active .fde-card:nth-child(4) {
+      transition-delay: 0.4s;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .fde-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .fde-card-icon.psych {
+      background: rgba(196, 68, 42, 0.1);
+    }
+
+    .fde-card-icon.startup {
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .fde-card-icon.eng {
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .fde-card-icon.people {
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .fde-card-from {
+      font-size: clamp(13px, 1.3vw, 17px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .fde-card-arrow {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .fde-card-to {
+      font-size: clamp(12px, 1.1vw, 15px);
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .fde-subline {
+      font-size: clamp(14px, 1.5vw, 20px);
+      font-weight: 300;
+      color: var(--muted);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.5s ease 0.6s;
+    }
+
+    .slide-fde.active .fde-subline {
+      opacity: 1;
+    }
+
+    /* ==================== SLIDE 13: SECTION BREAK ==================== */
+    .slide-break {
+      background: var(--ink);
+    }
+
+    .slide-break .headline {
+      font-size: clamp(24px, 3.5vw, 48px);
+      font-weight: 700;
+      color: var(--paper);
+      text-align: center;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+      max-width: 70%;
+    }
+
+    /* ==================== SLIDE 14: DEMO 1 ==================== */
+    .slide-demo {
+      background: var(--paper);
+    }
+
+    .slide-demo .demo-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(12px, 1.2vw, 16px);
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .slide-demo .headline {
+      font-size: clamp(32px, 5vw, 72px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    .slide-demo .subline {
+      margin-top: 16px;
+      font-size: clamp(16px, 1.8vw, 24px);
+      font-weight: 300;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ==================== SLIDE 16: VALUE ==================== */
+    .slide-value {
+      background: var(--paper);
+      padding: 0 8%;
+    }
+
+    .slide-value .headline {
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+    }
+
+    .value-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 80px);
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .value-col h3 {
+      font-size: clamp(16px, 1.6vw, 22px);
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(196, 68, 42, 0.15);
+    }
+
+    .value-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .value-col ul li {
+      font-size: clamp(14px, 1.4vw, 19px);
+      font-weight: 400;
+      color: var(--ink);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .value-col ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+    }
+
+    /* ==================== SLIDE 17: CLOSING ==================== */
+    .slide-closing {
+      background: var(--paper-warm);
+      gap: 0;
+    }
+
+    .slide-closing .headline {
+      font-size: clamp(20px, 2.8vw, 38px);
+      font-weight: 500;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.6;
+      max-width: 70%;
+      margin-bottom: 48px;
+    }
+
+    .qr-placeholder {
+      width: clamp(160px, 18vw, 240px);
+      height: clamp(160px, 18vw, 240px);
+      border: 2px dashed rgba(26, 26, 26, 0.2);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(13px, 1.2vw, 16px);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 32px;
+    }
+
+    .slide-closing .author {
+      font-size: clamp(18px, 2vw, 28px);
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ==================== ANIMATIONS ==================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .slide.active .fade-up {
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .slide.active .fade-up-d1 {
+      animation-delay: 0.3s;
+    }
+
+    .slide.active .fade-up-d2 {
+      animation-delay: 0.6s;
+    }
+
+    .slide.active .fade-up-d3 {
+      animation-delay: 0.9s;
+    }
+
+    .slide.active .fade-up-d4 {
+      animation-delay: 1.2s;
+    }
+
+    .slide.active .fade-up-d5 {
+      animation-delay: 1.5s;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="deck">
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide slide-title active" data-slide="0" data-substep="0" data-maxstep="1">
+      <div class="title-content">
+        <h1 class="fade-up">AI 時代下的自我定位</h1>
+        <p class="subtitle title-reveal" id="titleSubtitle">會賣保險的<span class="role-eng">工程師</span><span
+            class="vs">，還是</span>會寫軟體的<span class="role-sales">業務</span><span class="vs">？</span></p>
+        <p class="author title-reveal" id="titleAuthor">陳展佑</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Desert -->
+    <div class="slide slide-desert" data-slide="1">
+      <img src="images/jordan-desert.jpg" alt="">
+    </div>
+
+    <!-- SLIDE 3: Psychology -->
+    <div class="slide slide-psych" data-slide="2">
+      <div class="headline fade-up">心理系</div>
+      <div class="subline fade-up fade-up-d1">我只是想知道，人是怎麼回事</div>
+    </div>
+
+    <!-- SLIDE 4: Contribution -->
+    <div class="slide slide-contribute" data-slide="3">
+      <div class="headline fade-up">人應該對世界有所貢獻</div>
+      <div class="subline fade-up fade-up-d1">而我相信，創業是最好的方式</div>
+    </div>
+
+    <!-- SLIDE 5: Superpower -->
+    <div class="slide slide-superpower" data-slide="4" data-substep="0" data-maxstep="5">
+      <div class="superpower-text">
+        <div class="headline fade-up">然後我發現，<br>我會寫程式</div>
+        <ul class="bullets">
+          <li class="sp-bullet" id="spBullet1">同學拉我去上程式入門課</li>
+          <li class="sp-bullet" id="spBullet2">一個晚上把整套漫畫抓下來</li>
+          <li class="sp-bullet" id="spBullet3">用 visualization 做心理系 project</li>
+          <li class="sp-bullet" id="spBullet4">幫台大管院做的網站，12 年後還在用</li>
+        </ul>
+        <div class="saas-logos" id="saasLogos">
+          <img class="saas-logo square" src="images/facebook.png" alt="Facebook">
+          <img class="saas-logo" src="images/uber.svg" alt="Uber">
+          <img class="saas-logo" src="images/airbnb.svg" alt="Airbnb">
+          <img class="saas-logo" src="images/stripe.svg" alt="Stripe">
+          <img class="saas-logo square" src="images/slack.svg" alt="Slack">
+        </div>
+      </div>
+      <div class="superpower-img" id="spImg">
+        <img src="images/ntu-management.png" alt="NTU Management Website">
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Career -->
+    <div class="slide slide-career" data-slide="5" data-substep="0" data-maxstep="1">
+      <div class="headline fade-up">10 年軟體開發</div>
+      <ul class="career-list" id="careerList">
+        <li class="career-item"><span class="career-year">2015-16</span><span class="career-desc">Socialrace</span><span
+            class="career-role">Full-Stack</span></li>
+        <li class="career-item"><span class="career-year">2016</span><span class="career-desc">雲圖科技</span><span
+            class="career-role">Front-End</span></li>
+        <li class="career-item"><span class="career-year">2016-18</span><span class="career-desc">HHG</span><span
+            class="career-role">Technical PM</span></li>
+        <li class="career-item"><span class="career-year">2019-21</span><span
+            class="career-desc">PositiveGrid</span><span class="career-role">Front-End Lead</span></li>
+        <li class="career-item"><span class="career-year">2021-23</span><span class="career-desc">Arc &
+            Codementor</span><span class="career-role">Front-End Lead</span></li>
+        <li class="career-item"><span class="career-year">2023-24</span>
+          <div class="career-yt"><span class="career-desc">Gap Year — 育兒 + YT 四十萬觀看</span><img class="career-yt-img"
+              src="images/youtube.png" alt="YouTube"></div>
+        </li>
+        <li class="career-item"><span class="career-year">2024-25</span><span class="career-desc">Heptabase</span><span
+            class="career-role">AI Chat</span></li>
+      </ul>
+    </div>
+
+    <!-- SLIDE 7: GitHub Issues -->
+    <div class="slide slide-github" data-slide="6">
+      <div class="gh-issues-container" id="ghContainer"></div>
+    </div>
+
+    <!-- SLIDE 8: Soul -->
+    <div class="slide slide-soul" data-slide="7">
+      <div class="headline fade-up">寫程式<br>無法餵養靈魂</div>
+      <div class="subline fade-up fade-up-d1">我渴望跟人互動、到處跑、碰撞新想法</div>
+    </div>
+
+    <!-- SLIDE 9: Choose Sales -->
+    <div class="slide slide-sales" data-slide="8" data-substep="0" data-maxstep="2">
+      <div class="sales-headline">
+        所以我選擇了<span class="sales-insurance" id="salesInsurance">保險</span>業務
+      </div>
+      <div class="sales-subline" id="salesSubline">最生活化、能主動接觸人、能平衡家庭</div>
+      <div class="sales-photo" id="salesPhoto">
+        <img src="images/family.jpeg" alt="Family">
+      </div>
+    </div>
+
+    <!-- SLIDE 10: Award -->
+    <div class="slide slide-award" data-slide="9">
+      <img src="images/award.jpg" alt="Award" class="fade-up">
+    </div>
+
+    <!-- SLIDE 11: Not Startup -->
+    <div class="slide slide-notstartup" data-slide="10">
+      <div class="headline fade-up">貢獻不必是<br>一家成功的新創</div>
+    </div>
+
+    <!-- SLIDE 12: FDE Definition -->
+    <div class="slide slide-fde" data-slide="11">
+      <div class="fde-intro fade-up">跑業務的同時，我不小心成為了</div>
+      <div class="fde-title fade-up fade-up-d1">Forward-Deployed Engineer</div>
+      <div class="fde-subline fade-up fade-up-d2">不在辦公室等需求，直接到現場定義問題、解決問題</div>
+    </div>
+
+    <!-- SLIDE 13: FDE Skills Fit -->
+    <div class="slide slide-fde" data-slide="12">
+      <div class="fde-intro fade-up">而我發現，我的經歷剛好完美契合</div>
+      <div class="fde-cards">
+        <div class="fde-card">
+          <div class="fde-card-icon psych">🧠</div>
+          <div class="fde-card-from">心理系</div>
+          <div class="fde-card-arrow">↓</div>
+          <div class="fde-card-to">使用者訪談</div>
+        </div>
+        <div class="fde-card">
+          <div class="fde-card-icon startup">🚀</div>
+          <div class="fde-card-from">新創</div>
+          <div class="fde-card-arrow">↓</div>
+          <div class="fde-card-to">UX / 產品思維</div>
+        </div>
+        <div class="fde-card">
+          <div class="fde-card-icon eng">⚡</div>
+          <div class="fde-card-from">工程師</div>
+          <div class="fde-card-arrow">↓</div>
+          <div class="fde-card-to">快速建造</div>
+        </div>
+        <div class="fde-card">
+          <div class="fde-card-icon people">💬</div>
+          <div class="fde-card-from">對人有興趣</div>
+          <div class="fde-card-arrow">↓</div>
+          <div class="fde-card-to">主動發現問題</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 14: Section Break -->
+    <div class="slide slide-break" data-slide="13">
+      <div class="headline fade-up">我們來聊聊<br>我在業務現場遇到什麼問題</div>
+    </div>
+
+    <!-- SLIDE 15: Demo 1 -->
+    <div class="slide slide-demo" data-slide="14">
+      <div class="demo-label fade-up">Live Demo</div>
+      <div class="headline fade-up fade-up-d1">AI 保單健檢助理</div>
+      <div class="subline fade-up fade-up-d2">用 AI 掃描保單，找出保障缺口</div>
+    </div>
+
+    <!-- SLIDE 16: Demo 2 -->
+    <div class="slide slide-demo" data-slide="15">
+      <div class="demo-label fade-up">Live Demo</div>
+      <div class="headline fade-up fade-up-d1">補習班點名系統</div>
+      <div class="subline fade-up fade-up-d2">走進人群的意外收穫</div>
+    </div>
+
+    <!-- SLIDE 17: Value -->
+    <div class="slide slide-value" data-slide="16">
+      <div class="headline fade-up">我能提供的價值</div>
+      <div class="value-columns fade-up fade-up-d1">
+        <div class="value-col">
+          <h3>保險保障</h3>
+          <ul>
+            <li>企業團保</li>
+            <li>公共意外責任險</li>
+            <li>產品責任險</li>
+            <li>人壽保險</li>
+            <li>健康險</li>
+            <li>旅遊平安險</li>
+          </ul>
+        </div>
+        <div class="value-col">
+          <h3>技術合作</h3>
+          <ul>
+            <li>公司流程自動化諮詢</li>
+            <li>AI 數位轉型</li>
+            <li>快速原型開發</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 18: Closing -->
+    <div class="slide slide-closing" data-slide="17">
+      <div class="headline fade-up">如果你有保險上的問題，<br>或是工作、公司流程上的麻煩，<br>歡迎找我聊聊</div>
+      <div class="author fade-up fade-up-d1">陳展佑</div>
+    </div>
+
+  </div>
+
+  <div class="slide-counter" id="counter">1 / 18</div>
+
+  <script>
+    (function () {
+      const slides = document.querySelectorAll('.slide');
+      const counter = document.getElementById('counter');
+      const total = slides.length;
+      let current = 0;
+
+      function goTo(index) {
+        if (index < 0 || index >= total) return;
+        slides[current].classList.remove('active');
+        current = index;
+        slides[current].classList.add('active');
+        counter.textContent = `${current + 1} / ${total}`;
+
+        // Trigger GitHub animation
+        if (current === 6) startGitHubAnimation();
+
+        // Reset substeps when leaving
+        if (current !== 0) resetSlide0();
+        if (current !== 4) resetSlide4();
+        if (current !== 5) resetSlide5();
+        if (current !== 8) resetSlide8();
+      }
+
+      function resetSlide0() {
+        slides[0].dataset.substep = '0';
+        document.getElementById('titleSubtitle').classList.remove('revealed');
+        document.getElementById('titleAuthor').classList.remove('revealed');
+      }
+
+      function resetSlide4() {
+        slides[4].dataset.substep = '0';
+        for (let i = 1; i <= 4; i++) document.getElementById('spBullet' + i).classList.remove('revealed');
+        document.getElementById('spImg').classList.remove('revealed');
+        document.getElementById('saasLogos').classList.remove('revealed');
+      }
+
+      function resetSlide5() {
+        slides[5].dataset.substep = '0';
+        document.getElementById('careerList').classList.remove('revealed');
+      }
+
+      function resetSlide8() {
+        slides[8].dataset.substep = '0';
+        document.getElementById('salesInsurance').classList.remove('revealed');
+        document.getElementById('salesSubline').classList.remove('revealed');
+        document.getElementById('salesPhoto').classList.remove('revealed');
+      }
+
+      function revealSlide4Step(step) {
+        if (step <= 4) {
+          document.getElementById('spBullet' + step).classList.add('revealed');
+          if (step === 4) document.getElementById('spImg').classList.add('revealed');
+        }
+        if (step === 5) document.getElementById('saasLogos').classList.add('revealed');
+      }
+
+      function hideSlide4Step(step) {
+        if (step <= 4) {
+          document.getElementById('spBullet' + step).classList.remove('revealed');
+          if (step === 4) document.getElementById('spImg').classList.remove('revealed');
+        }
+        if (step === 5) document.getElementById('saasLogos').classList.remove('revealed');
+      }
+
+      function advance() {
+        // Slide 1: title → subtitle + author
+        if (current === 0) {
+          const step = parseInt(slides[0].dataset.substep);
+          if (step === 0) {
+            slides[0].dataset.substep = '1';
+            document.getElementById('titleSubtitle').classList.add('revealed');
+            document.getElementById('titleAuthor').classList.add('revealed');
+            return;
+          }
+        }
+        // Slide 5: bullets one by one + SaaS logos
+        if (current === 4) {
+          const step = parseInt(slides[4].dataset.substep);
+          if (step < 5) {
+            slides[4].dataset.substep = String(step + 1);
+            revealSlide4Step(step + 1);
+            return;
+          }
+        }
+        // Slide 6: career list reveal
+        if (current === 5) {
+          const step = parseInt(slides[5].dataset.substep);
+          if (step === 0) {
+            slides[5].dataset.substep = '1';
+            document.getElementById('careerList').classList.add('revealed');
+            return;
+          }
+        }
+        // Slide 9: step 1 = 保險, step 2 = subline + photo
+        if (current === 8) {
+          const step = parseInt(slides[8].dataset.substep);
+          if (step === 0) {
+            slides[8].dataset.substep = '1';
+            document.getElementById('salesInsurance').classList.add('revealed');
+            return;
+          }
+          if (step === 1) {
+            slides[8].dataset.substep = '2';
+            document.getElementById('salesSubline').classList.add('revealed');
+            document.getElementById('salesPhoto').classList.add('revealed');
+            return;
+          }
+        }
+        goTo(current + 1);
+      }
+
+      function retreat() {
+        // Slide 1: subtitle + author → title only
+        if (current === 0) {
+          const step = parseInt(slides[0].dataset.substep);
+          if (step === 1) {
+            slides[0].dataset.substep = '0';
+            document.getElementById('titleSubtitle').classList.remove('revealed');
+            document.getElementById('titleAuthor').classList.remove('revealed');
+            return;
+          }
+        }
+        // Slide 5: bullets one by one + SaaS logos
+        if (current === 4) {
+          const step = parseInt(slides[4].dataset.substep);
+          if (step > 0) {
+            hideSlide4Step(step);
+            slides[4].dataset.substep = String(step - 1);
+            return;
+          }
+        }
+        // Slide 6: career list
+        if (current === 5) {
+          const step = parseInt(slides[5].dataset.substep);
+          if (step === 1) {
+            slides[5].dataset.substep = '0';
+            document.getElementById('careerList').classList.remove('revealed');
+            return;
+          }
+        }
+        // Slide 9: step 2 = subline + photo, step 1 = 保險
+        if (current === 8) {
+          const step = parseInt(slides[8].dataset.substep);
+          if (step === 2) {
+            slides[8].dataset.substep = '1';
+            document.getElementById('salesSubline').classList.remove('revealed');
+            document.getElementById('salesPhoto').classList.remove('revealed');
+            return;
+          }
+          if (step === 1) {
+            slides[8].dataset.substep = '0';
+            document.getElementById('salesInsurance').classList.remove('revealed');
+            return;
+          }
+        }
+        goTo(current - 1);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+          e.preventDefault();
+          advance();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          retreat();
+        }
+      });
+
+
+      // ==================== GitHub Issues Animation ====================
+      const ghIssues = [
+        { title: 'Fix responsive layout on mobile Safari', label: 'bug', labelColor: 'red', icon: 'bug' },
+        { title: 'Refactor auth middleware', label: 'refactor', labelColor: 'purple', icon: 'open' },
+        { title: 'Button hover state inconsistent', label: 'UI', labelColor: 'blue', icon: 'bug' },
+        { title: 'Memory leak in useEffect cleanup', label: 'critical', labelColor: 'red', icon: 'bug' },
+        { title: 'Add i18n support for Korean', label: 'feature', labelColor: 'green', icon: 'open' },
+        { title: 'CI pipeline timeout on large builds', label: 'infra', labelColor: 'orange', icon: 'open' },
+        { title: 'TypeError: Cannot read property of undefined', label: 'bug', labelColor: 'red', icon: 'bug' },
+        { title: 'Update dependencies to fix vulnerability', label: 'security', labelColor: 'red', icon: 'open' },
+        { title: 'Dark mode toggle not persisting', label: 'bug', labelColor: 'red', icon: 'bug' },
+        { title: 'Migrate database to PostgreSQL 15', label: 'infra', labelColor: 'orange', icon: 'open' },
+        { title: 'Add unit tests for payment module', label: 'testing', labelColor: 'purple', icon: 'open' },
+        { title: 'Performance regression after v2.3 release', label: 'critical', labelColor: 'red', icon: 'bug' },
+        { title: 'Implement SSO with Google OAuth', label: 'feature', labelColor: 'green', icon: 'open' },
+        { title: 'Fix z-index stacking context issue', label: 'UI', labelColor: 'blue', icon: 'bug' },
+        { title: 'API rate limiting returns wrong status code', label: 'bug', labelColor: 'red', icon: 'bug' },
+        { title: 'Webpack bundle size increased by 40%', label: 'perf', labelColor: 'orange', icon: 'open' },
+        { title: 'Customer data export timing out', label: 'critical', labelColor: 'red', icon: 'bug' },
+        { title: 'Add Storybook documentation for components', label: 'docs', labelColor: 'blue', icon: 'open' },
+        { title: 'Race condition in WebSocket reconnection', label: 'bug', labelColor: 'red', icon: 'bug' },
+        { title: 'Refactor Redux store to use RTK', label: 'refactor', labelColor: 'purple', icon: 'open' },
+        { title: 'Image upload fails for files > 5MB', label: 'bug', labelColor: 'red', icon: 'bug' },
+        { title: 'Add accessibility labels to navigation', label: 'a11y', labelColor: 'green', icon: 'open' },
+        { title: 'Flaky E2E test: checkout flow', label: 'testing', labelColor: 'purple', icon: 'bug' },
+        { title: 'CORS error on staging environment', label: 'infra', labelColor: 'orange', icon: 'bug' },
+        { title: 'Implement real-time notifications', label: 'feature', labelColor: 'green', icon: 'open' },
+        { title: 'Fix infinite scroll pagination bug', label: 'bug', labelColor: 'red', icon: 'bug' },
+        { title: 'TypeScript strict mode migration', label: 'refactor', labelColor: 'purple', icon: 'open' },
+        { title: 'Search indexing not updating on edit', label: 'bug', labelColor: 'red', icon: 'bug' },
+        { title: 'Add monitoring dashboard for API health', label: 'infra', labelColor: 'orange', icon: 'open' },
+        { title: 'Form validation error messages unclear', label: 'UX', labelColor: 'blue', icon: 'open' },
+        { title: 'Docker build fails on ARM architecture', label: 'infra', labelColor: 'orange', icon: 'bug' },
+        { title: 'Implement CSV import for bulk data', label: 'feature', labelColor: 'green', icon: 'open' },
+        { title: 'Session expires without warning', label: 'bug', labelColor: 'red', icon: 'bug' },
+        { title: 'Upgrade React from 17 to 18', label: 'deps', labelColor: 'purple', icon: 'open' },
+        { title: 'Mobile keyboard covers input field', label: 'bug', labelColor: 'red', icon: 'bug' },
+      ];
+
+      const timeAgo = ['2h ago', '4h ago', '6h ago', '1d ago', '2d ago', '3d ago', '5d ago', '1w ago'];
+      let ghAnimationId = null;
+
+      function startGitHubAnimation() {
+        const container = document.getElementById('ghContainer');
+        container.innerHTML = '';
+        if (ghAnimationId) cancelAnimationFrame(ghAnimationId);
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        ghIssues.forEach((issue, i) => {
+          const el = document.createElement('div');
+          el.className = 'gh-issue';
+          el.innerHTML = `
+        <span class="gh-icon ${issue.icon}"></span>
+        <span class="gh-title">${issue.title}</span>
+        <span class="gh-label ${issue.labelColor}">${issue.label}</span>
+        <span class="gh-meta">${timeAgo[i % timeAgo.length]}</span>
+      `;
+
+          // Random final position clustered toward center
+          const finalX = vw * 0.1 + Math.random() * vw * 0.7;
+          const finalY = vh * 0.05 + Math.random() * vh * 0.85;
+
+          // Random starting position from outside
+          const angle = Math.random() * Math.PI * 2;
+          const dist = Math.max(vw, vh) * 0.8;
+          const startX = finalX + Math.cos(angle) * dist;
+          const startY = finalY + Math.sin(angle) * dist;
+
+          const delay = i * 80 + Math.random() * 100;
+          const duration = 600 + Math.random() * 300;
+          const rotation = (Math.random() - 0.5) * 8;
+
+          el.style.left = `${startX}px`;
+          el.style.top = `${startY}px`;
+          el.style.transform = `rotate(${rotation}deg)`;
+
+          el.style.animation = `flyIn ${duration}ms ${delay}ms cubic-bezier(0.22, 1, 0.36, 1) forwards`;
+
+          el.addEventListener('animationstart', () => {
+            el.style.left = `${finalX}px`;
+            el.style.top = `${finalY}px`;
+          });
+
+          // Use transition instead for precise control
+          el.style.cssText = `
+        left: ${finalX}px;
+        top: ${finalY}px;
+        transform: translate(${startX - finalX}px, ${startY - finalY}px) rotate(${rotation}deg);
+        opacity: 0;
+        filter: blur(8px);
+        transition: transform ${duration}ms ${delay}ms cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity ${duration * 0.4}ms ${delay}ms ease,
+                    filter ${duration * 0.6}ms ${delay + duration * 0.3}ms ease;
+      `;
+
+          container.appendChild(el);
+
+          // Trigger animation
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.style.transform = `translate(0, 0) rotate(${rotation}deg)`;
+              el.style.opacity = '0.85';
+              el.style.filter = 'blur(0px)';
+            });
+          });
+        });
+      }
+    })();
+  </script>
+
+</body>
+
+</html>

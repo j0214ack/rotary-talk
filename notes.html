@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speaker Notes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #fafafa;
+      color: #222;
+      line-height: 1.7;
+      padding: 40px 20px 80px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 40px;
+      padding-bottom: 16px;
+      border-bottom: 3px solid #222;
+    }
+    .slide-card {
+      margin-bottom: 32px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-left: 4px solid #c4442a;
+    }
+    .slide-card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #c4442a;
+      margin-bottom: 12px;
+    }
+    .slide-card h2 .num {
+      display: inline-block;
+      background: #c4442a;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 28px;
+      font-size: 14px;
+      margin-right: 8px;
+    }
+    .step {
+      margin-bottom: 12px;
+    }
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: #666;
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .step-label.click { background: #2563eb; }
+    .step-label.auto { background: #888; }
+    .note {
+      font-size: 15px;
+      color: #444;
+      padding-left: 16px;
+      border-left: 2px solid #eee;
+      margin-top: 4px;
+    }
+    .note p { margin-bottom: 4px; }
+    .quote {
+      color: #222;
+      font-weight: 400;
+    }
+    .hint {
+      color: #888;
+      font-size: 13px;
+      font-style: italic;
+    }
+    .back-link {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #c4442a;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(196,68,42,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Speaker Notes</h1>
+
+    <div class="slide-card">
+      <h2><span class="num">1</span>Title</h2>
+      <div class="step">
+        <span class="step-label auto">出現</span>
+        <div class="note">
+          <p class="quote">「大家好，今天想跟大家聊一個我自己一直在思考的問題」</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-label click">click</span> 副標 + 名字
+        <div class="note">
+          <p class="quote">「到底我是一個會賣保險的工程師，還是一個會寫軟體的業務？」</p>
+          <p class="quote">「先讓我用幾分鐘帶大家走一遍我的故事」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">2</span>Desert Photo</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「這是我在約旦沙漠拍的，我曾經花了一段時間到處走、到處看」</p>
+          <p class="quote">「但故事要從更早開始說起」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">3</span>心理系</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「我大學念的是台大心理系」</p>
+          <p class="quote">「當時沒有什麼偉大目標，就是單純想知道人到底是怎麼一回事」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">4</span>人應該對世界有所貢獻</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「在那段時間我有一個很強烈的信念：人應該對世界有所貢獻」</p>
+          <p class="quote">「而那時候正好是 2012 年，SaaS 創業潮，我相信創業是最好的方式」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">5</span>然後我發現，我會寫程式</h2>
+      <div class="step">
+        <span class="step-label click">click 1</span> 同學拉我去上程式入門課
+        <div class="note">
+          <p class="quote">「一切的起點是同學拉我去旁聽資工系的課」</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-label click">click 2</span> 一個晚上把整套漫畫抓下來
+        <div class="note">
+          <p class="quote">「學了之後第一件事，就是寫爬蟲把整套漫畫抓下來，那時候覺得超有成就感」</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-label click">click 3</span> 用 visualization 做心理系 project
+        <div class="note">
+          <p class="quote">「然後我開始把程式用在心理系的 project 上，做資料視覺化」</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-label click">click 4</span> 幫台大管院做網站 + 截圖
+        <div class="note">
+          <p class="quote">「甚至幫台大管理學院做了一個網站，到現在 12 年了還在線上運作」</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-label click">click 5</span> SaaS logos
+        <div class="note">
+          <p class="quote">「那個年代 Facebook、Uber、Airbnb 這些公司告訴我，軟體是改變世界最有力量的工具」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">6</span>10 年軟體開發</h2>
+      <div class="step">
+        <span class="step-label auto">出現</span> 標題
+        <div class="note">
+          <p class="quote">「所以我就一頭栽進去了」</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-label click">click</span> career list
+        <div class="note">
+          <p class="hint">快速帶過，不用每個都講太細</p>
+          <p class="quote">「從第一份新創到 PositiveGrid、Arc，一路做了十年」</p>
+          <p class="quote">「中間休息了一年帶小孩、經營 YouTube，累積四十萬觀看」</p>
+          <p class="quote">「最後一份是在 Heptabase 做 AI Chat」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">7</span>GitHub Issues</h2>
+      <div class="step">
+        <div class="note">
+          <p class="hint">讓動畫跑，不用急著說話</p>
+          <p class="quote">「這是工程師的日常，每天面對的就是滿滿的 issue」</p>
+          <p class="quote">「修不完的 bug、永遠排不完的需求」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">8</span>寫程式無法餵養靈魂</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「但我慢慢發現，純寫程式沒辦法滿足我」</p>
+          <p class="quote">「我渴望跟人互動、到處跑、碰撞新的想法」</p>
+          <p class="quote">「坐在螢幕前面一整天，靈魂是空的」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">9</span>所以我選擇了＿＿業務</h2>
+      <div class="step">
+        <span class="step-label auto">出現</span> 所以我選擇了＿＿業務
+        <div class="note">
+          <p class="quote">「所以我做了一個很多人覺得奇怪的決定」</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-label click">click 1</span> 保險
+        <div class="note">
+          <p class="quote">「我選擇了保險業務」</p>
+          <p class="hint">停頓一下讓大家消化</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-label click">click 2</span> 副標 + 家庭照
+        <div class="note">
+          <p class="quote">「因為保險是最生活化的，能主動接觸人，而且能平衡家庭」</p>
+          <p class="quote">「我有兩個小孩，這對我來說很重要」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">10</span>Award Photo</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「這是南山人壽的獎，代表我是認真在做這件事的，不是玩票性質」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">11</span>貢獻不必是一家成功的新創</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「回到最初那個信念——人應該對世界有所貢獻」</p>
+          <p class="quote">「但我現在覺得，貢獻不必是建立一家成功的新創」</p>
+          <p class="quote">「用你手上的工具，解決身邊的人的問題，也是一種貢獻」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">12</span>FDE Definition</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「跑業務的過程中，我不小心成為了一種叫 Forward-Deployed Engineer 的角色」</p>
+          <p class="quote">「這個概念來自 Palantir，意思是不在辦公室等需求，直接到現場定義問題、解決問題」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">13</span>FDE Skills Fit</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「而我發現，我過去的經歷剛好完美契合這個角色」</p>
+          <p>心理系 → 懂得聽人說話、做使用者訪談</p>
+          <p>新創經驗 → 有產品思維、懂 UX</p>
+          <p>工程師 → 能快速把東西做出來</p>
+          <p>對人有興趣 → 會主動去發現問題</p>
+          <p class="quote">「這些加在一起，就是我現在做的事」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">14</span>Section Break</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「接下來讓我分享兩個我在業務現場遇到的真實案例」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">15</span>Demo 1 — AI 保單健檢助理</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「第一個是 AI 保單健檢」</p>
+          <p class="quote">「客戶常常拿一疊保單來問我：我到底買了什麼？夠不夠？」</p>
+          <p class="quote">「我用 AI 做了一個工具，可以掃描保單、拆解條款、找出保障缺口」</p>
+          <p class="hint">切到 Live Demo</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">16</span>Demo 2 — 補習班點名系統</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「第二個故事是，有一次拜訪一間補習班」</p>
+          <p class="quote">「老闆提到每天花很多時間在點名和通知家長」</p>
+          <p class="quote">「我聽完之後，用 AI 協作，很短的時間就做出了一個點名系統的原型」</p>
+          <p class="quote">「這就是 FDE 的價值——直接在現場定義問題、解決問題」</p>
+          <p class="hint">切到 Live Demo</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">17</span>我能提供的價值</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「最後，讓我直接跟大家說我能提供什麼」</p>
+          <p>保險端：企業團保、責任險、人壽、健康、旅平</p>
+          <p>技術端：流程自動化、AI 數位轉型、快速原型</p>
+          <p class="quote">「如果你的公司有流程上的痛點，或者保險上的問題，都可以找我聊」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-card">
+      <h2><span class="num">18</span>Closing</h2>
+      <div class="step">
+        <div class="note">
+          <p class="quote">「我離開螢幕走進保險業，是為了找回對世界的貢獻感」</p>
+          <p class="quote">「如果你有保險上的問題，或是工作、公司流程上的麻煩，歡迎找我聊聊」</p>
+          <p class="quote">「謝謝大家」</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <a class="back-link" href="index.html">← 回簡報</a>
+</body>
+</html>
